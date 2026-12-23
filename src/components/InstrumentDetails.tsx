@@ -37,6 +37,9 @@ const ANIMATIONS = `
 .details-action { transition: transform 200ms ease, box-shadow 200ms ease; }
 .details-action:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(30, 79, 216, 0.45); }
 .details-action:active { transform: scale(0.96); }
+.details-tab { transition: background 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+.details-tab[aria-selected="false"]:hover { background: rgba(255, 255, 255, 0.08) !important; color: #fff !important; }
+.details-tab:focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
 `
 
 /** Reveals the specification table character by character, like it's being typed. */
@@ -102,14 +105,10 @@ const imageStyle: CSSProperties = {
 // each opening.
 function InstrumentDetails({
   instrument,
-  tag,
-  number,
   onCloseStart,
   onClose,
 }: {
   instrument: InstrumentInfo
-  tag: string
-  number?: number
   // Called as soon as closing starts (✕ or Esc), before the slide-out animation.
   onCloseStart?: () => void
   onClose: () => void
@@ -118,6 +117,10 @@ function InstrumentDetails({
   const offsets = rowOffsets(specifications)
   const typed = useTypedCount(offsets[specifications.length])
   const [closing, setClosing] = useState(false)
+  const tabs = instrument.tabs
+  const [activeTab, setActiveTab] = useState(0)
+  const [tabSwitched, setTabSwitched] = useState(false)
+  const gallery = tabs ? tabs[activeTab]?.gallery : instrument.gallery
 
   useEffect(() => {
     if (closing) return
@@ -136,7 +139,7 @@ function InstrumentDetails({
   return (
     <div
       role="dialog"
-      aria-label={`${instrument.title} – ${tag}`}
+      aria-label={instrument.title}
       // After the slide-out finishes, let the parent unmount the panel.
       onAnimationEnd={(e) => {
         if (closing && e.animationName === 'instrument-details-out') onClose()
@@ -176,30 +179,10 @@ function InstrumentDetails({
           borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
         }}
       >
-        {number !== undefined && (
-          <span
-            style={{
-              flex: 'none',
-              display: 'grid',
-              placeItems: 'center',
-              width: 28,
-              height: 28,
-              borderRadius: '50%',
-              background: BRAND_BLUE,
-              border: '2px solid #fff',
-              fontSize: 12,
-              fontWeight: 700,
-              boxShadow: '0 0 12px rgba(70, 120, 255, 0.7)',
-            }}
-          >
-            {number}
-          </span>
-        )}
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: 1, minWidth: 0, alignSelf: 'center' }}>
           <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase' }}>
             {instrument.title}
           </div>
-          <div style={{ fontSize: 12, color: '#9ca3af', marginTop: 4 }}>{tag}</div>
         </div>
         <button
           type="button"
@@ -279,12 +262,94 @@ function InstrumentDetails({
           <img src={instrument.imageUrl} alt={instrument.title} style={{ ...imageStyle, marginTop: 18, ...blockIn(step++) }} />
         )}
 
-        {instrument.gallery && (
+        {gallery && (
           <>
             <div style={{ ...sectionHeading, ...blockIn(step) }}>Products</div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 16 }}>
-              {instrument.gallery.map((item, i) => (
-                <figure key={item.imageUrl} style={{ margin: 0, ...blockIn(step + i * 0.7) }}>
+            {tabs && (
+              <div
+                role="tablist"
+                aria-label="Product type"
+                style={{
+                  display: 'flex',
+                  gap: 4,
+                  padding: 4,
+                  marginBottom: 14,
+                  borderRadius: 10,
+                  background: 'rgba(255, 255, 255, 0.06)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  ...blockIn(step),
+                }}
+              >
+                {tabs.map((tab, i) => {
+                  const selected = i === activeTab
+                  return (
+                    <button
+                      key={tab.label}
+                      type="button"
+                      role="tab"
+                      id={`details-tab-${i}`}
+                      aria-selected={selected}
+                      aria-controls="details-tabpanel"
+                      className="details-tab"
+                      onClick={() => {
+                        setActiveTab(i)
+                        setTabSwitched(true)
+                      }}
+                      style={{
+                        flex: 1,
+                        padding: '8px 10px',
+                        borderRadius: 7,
+                        border: 'none',
+                        background: selected ? BRAND_BLUE : 'transparent',
+                        boxShadow: selected ? '0 4px 12px rgba(30, 79, 216, 0.4)' : 'none',
+                        color: selected ? '#fff' : '#cbd5e1',
+                        fontFamily: 'inherit',
+                        fontSize: 12,
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {tab.label}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+            <div
+              key={activeTab}
+              {...(tabs && {
+                role: 'tabpanel',
+                id: 'details-tabpanel',
+                'aria-labelledby': `details-tab-${activeTab}`,
+              })}
+              style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 16 }}
+            >
+              {gallery.length === 0 && (
+                <div
+                  style={{
+                    padding: '40px 16px',
+                    borderRadius: 10,
+                    border: '1px dashed rgba(255, 255, 255, 0.18)',
+                    color: '#9ca3af',
+                    fontSize: 12,
+                    textAlign: 'center',
+                    animation: 'instrument-details-block-in 300ms ease both',
+                  }}
+                >
+                  Products coming soon.
+                </div>
+              )}
+              {gallery.map((item, i) => (
+                <figure
+                  key={item.imageUrl}
+                  style={{
+                    margin: 0,
+                    // After a tab switch the card is already open: show the new images at once.
+                    ...(tabSwitched
+                      ? { animation: `instrument-details-block-in 350ms ease ${i * 60}ms both` }
+                      : blockIn(step + i * 0.7)),
+                  }}
+                >
                   <img src={item.imageUrl} alt={item.name} loading="lazy" style={imageStyle} />
                   <figcaption
                     style={{
