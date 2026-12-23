@@ -61,10 +61,18 @@
       },
       {
         "id": "pt100",
-        "tag": "PT100 RTD Temperature Sensor",
+        "tag": "BI-Metallic Thermometer",
         "anchor": [-2.443, 4.87, -0.03],
         "info": "PT100",
         "parts": "^PT100_RTD_Temp_Sensor"
+      },
+      {
+        "id": "quad",
+        "tag": "QUAD Relay",
+        "anchor": [1.2, 5.02, -0.62],
+        "info": "QUAD",
+        "parts": "^QUAD_Relay",
+        "occluders": ["rearHalf"]
       },
       {
         "id": "fccPanel",
@@ -136,6 +144,22 @@
         "parts": "^Cabinet_",
         "occluders": ["backWall"],
         "focusDistance": 3
+      },
+      {
+        "id": "hotOilBath",
+        "tag": "Hot Oil Bath",
+        "anchor": [0.468, 0.2, 0.77],
+        "info": "FCC_HOT_OIL_BATH",
+        "parts": "^HOB_",
+        "focusDistance": 1.2
+      },
+      {
+        "id": "ctSource",
+        "tag": "CT Source",
+        "anchor": [-0.53, 0.19, 0.69],
+        "info": "FCC_CT_SOURCE",
+        "parts": "^CTS_",
+        "focusDistance": 1.1
       }
     ]
   },
@@ -145,18 +169,18 @@
       "cabinet": { "position": [0, 1.11, -0.325], "size": [1.43, 2.2, 0.55] }
     },
     "hotspots": [
-      { "id": "p1RtiA1", "tag": "Panel 1 – RTI A1", "anchor": [-0.539, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P1_RTI_A1_", "occluders": ["cabinet"] },
-      { "id": "p1RtiA2", "tag": "Panel 1 – RTI A2", "anchor": [-0.42, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P1_RTI_A2_", "occluders": ["cabinet"] },
-      { "id": "p1RtiA3", "tag": "Panel 1 – RTI A3", "anchor": [-0.3, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P1_RTI_A3_", "occluders": ["cabinet"] },
-      { "id": "p1RtiA4", "tag": "Panel 1 – RTI A4", "anchor": [-0.18, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P1_RTI_A4_", "occluders": ["cabinet"] },
-      { "id": "p2RtiA1", "tag": "Panel 2 – RTI A1", "anchor": [0.182, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P2_RTI_A1_", "occluders": ["cabinet"] },
-      { "id": "p2RtiA2", "tag": "Panel 2 – RTI A2", "anchor": [0.3, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P2_RTI_A2_", "occluders": ["cabinet"] },
-      { "id": "p2RtiA3", "tag": "Panel 2 – RTI A3", "anchor": [0.42, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P2_RTI_A3_", "occluders": ["cabinet"] },
-      { "id": "p2RtiA4", "tag": "Panel 2 – RTI A4", "anchor": [0.54, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P2_RTI_A4_", "occluders": ["cabinet"] },
-      { "id": "p1Tpi", "tag": "Panel 1 – TPI A5", "anchor": [-0.3, 1.718, 0.02], "info": "RTCC_TAP", "parts": "^P1_TPI_", "occluders": ["cabinet"] },
-      { "id": "p2Tpi", "tag": "Panel 2 – TPI A5", "anchor": [0.42, 1.718, 0.02], "info": "RTCC_TAP", "parts": "^P2_TPI_", "occluders": ["cabinet"] },
-      { "id": "p1Dtcc", "tag": "Panel 1 – DTCC-TMS", "anchor": [-0.351, 1.222, 0.02], "info": "RTCC_TMS", "parts": "^P1_DTCC_", "occluders": ["cabinet"], "focusDistance": 1.1 },
-      { "id": "p2Dtcc", "tag": "Panel 2 – DTCC-TMS", "anchor": [0.365, 1.222, 0.02], "info": "RTCC_TMS", "parts": "^P2_DTCC_", "occluders": ["cabinet"], "focusDistance": 1.1 }
+      { "id": "p1RtiA1", "tag": "RTI", "anchor": [-0.539, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P1_RTI_A1_", "occluders": ["cabinet"] },
+      { "id": "p1RtiA2", "tag": "RTI", "anchor": [-0.42, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P1_RTI_A2_", "occluders": ["cabinet"] },
+      { "id": "p1RtiA3", "tag": "RTI", "anchor": [-0.3, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P1_RTI_A3_", "occluders": ["cabinet"] },
+      { "id": "p1RtiA4", "tag": "RTI", "anchor": [-0.18, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P1_RTI_A4_", "occluders": ["cabinet"] },
+      { "id": "p2RtiA1", "tag": "RTI", "anchor": [0.182, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P2_RTI_A1_", "occluders": ["cabinet"] },
+      { "id": "p2RtiA2", "tag": "RTI", "anchor": [0.3, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P2_RTI_A2_", "occluders": ["cabinet"] },
+      { "id": "p2RtiA3", "tag": "RTI", "anchor": [0.42, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P2_RTI_A3_", "occluders": ["cabinet"] },
+      { "id": "p2RtiA4", "tag": "RTI", "anchor": [0.54, 1.905, 0.02], "info": "RTCC_REMOTE_INDICATOR", "parts": "^P2_RTI_A4_", "occluders": ["cabinet"] },
+      { "id": "p1Tpi", "tag": "TPI", "anchor": [-0.3, 1.718, 0.02], "info": "RTCC_TAP", "parts": "^P1_TPI_", "occluders": ["cabinet"] },
+      { "id": "p2Tpi", "tag": "TPI", "anchor": [0.42, 1.718, 0.02], "info": "RTCC_TAP", "parts": "^P2_TPI_", "occluders": ["cabinet"] },
+      { "id": "p1Dtcc", "tag": "Smart System", "anchor": [-0.351, 1.222, 0.02], "info": "RTCC_TMS", "parts": "^P1_DTCC_", "occluders": ["cabinet"], "focusDistance": 1.1 },
+      { "id": "p2Dtcc", "tag": "Smart System", "anchor": [0.365, 1.222, 0.02], "info": "RTCC_TMS", "parts": "^P2_DTCC_", "occluders": ["cabinet"], "focusDistance": 1.1 }
     ]
   }
 }

@@ -9,13 +9,21 @@ export interface GalleryImage {
   imageUrl: string
 }
 
-// A details card shows either a product image with its specification table, or a gallery.
+// One tab of a tabbed gallery; an empty gallery shows a "coming soon" note.
+export interface GalleryTab {
+  label: string
+  gallery: GalleryImage[]
+}
+
+// A details card shows either a product image with its specification table, a gallery, or a
+// gallery split into tabs (the first tab opens by default).
 export interface InstrumentInfo {
   title: string
   imageUrl?: string
   specificationsHeading?: string
   specifications?: Specification[]
   gallery?: GalleryImage[]
+  tabs?: GalleryTab[]
   // Shown as "Download Datasheet" / "Enquire Now" buttons on the details card when set.
   datasheetUrl?: string
   enquiryUrl?: string
@@ -33,6 +41,16 @@ function toGallery(images: Record<string, string>): GalleryImage[] {
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
 }
 
+// Puts a gallery in a fixed order, by image name ("AVR 2251E", not the file name). Images missing
+// from `order` keep their sorted order after the listed ones, so a newly added file still shows.
+function inOrder(gallery: GalleryImage[], order: string[]): GalleryImage[] {
+  const rank = (item: GalleryImage) => {
+    const i = order.indexOf(item.name)
+    return i === -1 ? order.length : i
+  }
+  return [...gallery].sort((a, b) => rank(a) - rank(b))
+}
+
 // FCC panel's dial thermometers (WTI F71/F72): gallery from CCC1/Mechanical_Instrument.
 export const FCC_MECHANICAL_INSTRUMENT_GALLERY: InstrumentInfo = {
   title: 'Mechanical Temperature Indicator',
@@ -44,28 +62,59 @@ export const FCC_MECHANICAL_INSTRUMENT_GALLERY: InstrumentInfo = {
   ),
 }
 
-// FCC panel's electronic temperature controllers (WTI F73/OTI F74): gallery from
-// CCC1/Electronic_Instrument.
+// FCC panel's electronic temperature controllers (WTI F73/OTI F74), in two tabs:
+// - Oil Immersed: the images in CCC1/Electronic_Instrument/Oil_Immersed.
+// - Dry Type: the images in CCC1/Electronic_Instrument/Dry_Type (empty for now; drop .webp files
+//   into that folder to fill the tab).
 export const FCC_ELECTRONIC_INSTRUMENT_GALLERY: InstrumentInfo = {
   title: 'Electronic Temperature Indicator',
-  gallery: toGallery(
-    import.meta.glob<string>('./assets/fcc/CCC1/Electronic_Instrument/*.webp', {
-      eager: true,
-      import: 'default',
-    }),
-  ),
+  tabs: [
+    {
+      label: 'Oil Immersed',
+      gallery: toGallery(
+        import.meta.glob<string>('./assets/fcc/CCC1/Electronic_Instrument/Oil_Immersed/*.webp', {
+          eager: true,
+          import: 'default',
+        }),
+      ),
+    },
+    {
+      label: 'Dry Type',
+      gallery: toGallery(
+        import.meta.glob<string>('./assets/fcc/CCC1/Electronic_Instrument/Dry_Type/*.webp', {
+          eager: true,
+          import: 'default',
+        }),
+      ),
+    },
+  ],
 }
 
-// RTCC panel's remote temperature indicators (RTI A1–A4 on both panels): gallery from the
-// RemoteIndicator folder.
+// RTCC panel's remote temperature indicators (RTI A1–A4 on both panels), in two tabs:
+// - Oil Immersed: the images in RemoteIndicator/Oil_Immersed.
+// - Dry Type: the images in RemoteIndicator/Dry_Type.
 export const RTCC_REMOTE_INDICATOR_GALLERY: InstrumentInfo = {
   title: 'Digital Temperature Indicator',
-  gallery: toGallery(
-    import.meta.glob<string>('./assets/rtcc/RemoteIndicator/*.webp', {
-      eager: true,
-      import: 'default',
-    }),
-  ),
+  tabs: [
+    {
+      label: 'Oil Immersed',
+      gallery: toGallery(
+        import.meta.glob<string>('./assets/rtcc/RemoteIndicator/Oil_Immersed/*.webp', {
+          eager: true,
+          import: 'default',
+        }),
+      ),
+    },
+    {
+      label: 'Dry Type',
+      gallery: toGallery(
+        import.meta.glob<string>('./assets/rtcc/RemoteIndicator/Dry_Type/*.webp', {
+          eager: true,
+          import: 'default',
+        }),
+      ),
+    },
+  ],
 }
 
 // RTCC panel's tap position indicators (TPI A5 on both panels): gallery from the Tap folder.
@@ -84,6 +133,24 @@ export const FCC_CCC3_GALLERY: InstrumentInfo = {
   ),
 }
 
+// FCC panel's hot oil bath (on its stand in front of the cabinet): gallery from the HotOilBath
+// folder. The numeric sort lists HotOilBath-8 before HotOilBath-16.
+export const FCC_HOT_OIL_BATH_GALLERY: InstrumentInfo = {
+  title: 'Hot Oil Bath',
+  gallery: toGallery(
+    import.meta.glob<string>('./assets/fcc/HotOilBath/*.webp', { eager: true, import: 'default' }),
+  ),
+}
+
+// FCC panel's CT source (on its stand in front of the cabinet, left of the hot oil bath):
+// gallery from the CTSource folder.
+export const FCC_CT_SOURCE_GALLERY: InstrumentInfo = {
+  title: 'CT Source',
+  gallery: toGallery(
+    import.meta.glob<string>('./assets/fcc/CTSource/*.webp', { eager: true, import: 'default' }),
+  ),
+}
+
 // FCC panel's DIN-rail transmitters (U1–U6): product gallery from the CCC2 folder.
 export const FCC_CCC2_GALLERY: InstrumentInfo = {
   title: 'Transmitter',
@@ -92,11 +159,15 @@ export const FCC_CCC2_GALLERY: InstrumentInfo = {
   ),
 }
 
-// RTCC panel's DTCC-TMS rack units (one per panel): gallery from the TMS folder.
+// RTCC panel's Smart System rack units (DTCC-TMS, one per panel): gallery from the TMS folder,
+// in the listed order.
 export const RTCC_TMS_GALLERY: InstrumentInfo = {
-  title: 'DTCC-TMS',
-  gallery: toGallery(
-    import.meta.glob<string>('./assets/rtcc/TMS/*.webp', { eager: true, import: 'default' }),
+  title: 'Smart System',
+  gallery: inOrder(
+    toGallery(
+      import.meta.glob<string>('./assets/rtcc/TMS/*.webp', { eager: true, import: 'default' }),
+    ),
+    ['AVR 2251E', 'AVR 2251ET', 'AVR 2251V', 'TAMS', 'IRTC 2280', 'TMS'],
   ),
 }
 
@@ -116,11 +187,24 @@ export const BUCHHOLZ_GALLERY: InstrumentInfo = {
   ),
 }
 
-// Transformer's magnetic oil gauge (on the conservator): gallery from the MOG folder.
+// Transformer's magnetic oil gauge (on the conservator): gallery from the MOG folder, in the
+// listed order.
 export const MOG_GALLERY: InstrumentInfo = {
   title: 'Magnetic Oil Gauge',
-  gallery: toGallery(
-    import.meta.glob<string>('./assets/MOG/*.webp', { eager: true, import: 'default' }),
+  gallery: inOrder(
+    toGallery(
+      import.meta.glob<string>('./assets/MOG/*.webp', { eager: true, import: 'default' }),
+    ),
+    [
+      'MOG 3 OIL LEVEL INDICATOR',
+      'MOG 4 STD AIRCEL',
+      'MOG 6 STD',
+      'MOG 6 SS',
+      'MOG 6 HYBRID',
+      'MOG 6 HIBRID AIRCEL',
+      'MOG 10 STD',
+      'MOG 10 AIRCEL',
+    ],
   ),
 }
 
@@ -132,28 +216,62 @@ export const PRESSURE_GAUGE_GALLERY: InstrumentInfo = {
   ),
 }
 
-// Transformer's PT100 RTD temperature sensor (on the tank roof): the 12 products in the
-// BiMetal_PT-100 folder first, then the 5 spares in its Spares subfolder.
+// Transformer's BI-Metallic Thermometer (the PT100 RTD sensor on the tank roof), in two tabs:
+// - BiMetal: the images in BiMetal_PT-100/BiMETAL, in the listed order.
+// - ROTI-RWTI: the PT100 sensors in BiMetal_PT-100/ROTI-RWTI first, then the spares in its
+//   Spares subfolder.
 export const PT100_GALLERY: InstrumentInfo = {
-  title: 'Bimetal Thermometer & PT100 Sensor',
-  gallery: [
-    ...toGallery(
-      import.meta.glob<string>('./assets/BiMetal_PT-100/*.webp', { eager: true, import: 'default' }),
-    ),
-    ...toGallery(
-      import.meta.glob<string>('./assets/BiMetal_PT-100/Spares/*.webp', {
-        eager: true,
-        import: 'default',
-      }),
-    ),
+  title: 'BI-Metallic Thermometer',
+  tabs: [
+    {
+      label: 'BiMetal',
+      gallery: inOrder(
+        toGallery(
+          import.meta.glob<string>('./assets/BiMetal_PT-100/BiMETAL/*.webp', {
+            eager: true,
+            import: 'default',
+          }),
+        ),
+        ['1068', '1069 SS', '1071 SS', '1071', '1073', '1074', '1075', '1078', '1079', '1006 STEMTYPE'],
+      ),
+    },
+    {
+      label: 'ROTI-RWTI',
+      gallery: [
+        ...toGallery(
+          import.meta.glob<string>('./assets/BiMetal_PT-100/ROTI-RWTI/*.webp', {
+            eager: true,
+            import: 'default',
+          }),
+        ),
+        ...toGallery(
+          import.meta.glob<string>('./assets/BiMetal_PT-100/ROTI-RWTI/Spares/*.webp', {
+            eager: true,
+            import: 'default',
+          }),
+        ),
+      ],
+    },
   ],
 }
 
-// Transformer's pressure relief device (on the tank roof): gallery from the PRV folder.
+// Transformer's pressure relief device (on the tank roof): gallery from the PRV folder, in the
+// listed order.
 export const PRV_GALLERY: InstrumentInfo = {
   title: 'Pressure Relief Valve',
+  gallery: inOrder(
+    toGallery(
+      import.meta.glob<string>('./assets/PRV/*.webp', { eager: true, import: 'default' }),
+    ),
+    ['PRD 1090', 'PRD 70', 'PRD 150', 'PRD 150 WITH SHROUD'],
+  ),
+}
+
+// Transformer's QUAD relay (on the tank roof, between the bushings): gallery from the QUAD folder.
+export const QUAD_GALLERY: InstrumentInfo = {
+  title: 'QUAD Relay',
   gallery: toGallery(
-    import.meta.glob<string>('./assets/PRV/*.webp', { eager: true, import: 'default' }),
+    import.meta.glob<string>('./assets/QUAD/*.webp', { eager: true, import: 'default' }),
   ),
 }
 
@@ -165,10 +283,13 @@ export const GALLERIES: Record<string, InstrumentInfo> = {
   MOG: MOG_GALLERY,
   PRESSURE_GAUGE: PRESSURE_GAUGE_GALLERY,
   PT100: PT100_GALLERY,
+  QUAD: QUAD_GALLERY,
   FCC_MECHANICAL: FCC_MECHANICAL_INSTRUMENT_GALLERY,
   FCC_ELECTRONIC: FCC_ELECTRONIC_INSTRUMENT_GALLERY,
   FCC_CCC2: FCC_CCC2_GALLERY,
   FCC_CCC3: FCC_CCC3_GALLERY,
+  FCC_HOT_OIL_BATH: FCC_HOT_OIL_BATH_GALLERY,
+  FCC_CT_SOURCE: FCC_CT_SOURCE_GALLERY,
   RTCC_REMOTE_INDICATOR: RTCC_REMOTE_INDICATOR_GALLERY,
   RTCC_TAP: RTCC_TAP_GALLERY,
   RTCC_TMS: RTCC_TMS_GALLERY,

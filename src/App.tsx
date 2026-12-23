@@ -283,8 +283,6 @@ function App() {
         <InstrumentDetails
           key={card.key}
           instrument={card.info}
-          tag={card.hotspot.tag}
-          number={card.number}
           onCloseStart={() => setCardOpen(false)}
           // Only the current card can get here (a replaced one unmounts mid slide-out), so also
           // clear the lock: whatever happens, a card that is gone never leaves the model locked.
