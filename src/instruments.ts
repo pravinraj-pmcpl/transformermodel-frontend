@@ -51,6 +51,12 @@ function inOrder(gallery: GalleryImage[], order: string[]): GalleryImage[] {
   return [...gallery].sort((a, b) => rank(a) - rank(b))
 }
 
+// Changes the caption shown under some images, keyed by the name made from the file name
+// ("MARSHALLING BOX 1"). Apply after inOrder, which matches the file-based names.
+function renamed(gallery: GalleryImage[], names: Record<string, string>): GalleryImage[] {
+  return gallery.map((item) => ({ ...item, name: names[item.name] ?? item.name }))
+}
+
 // FCC panel's dial thermometers (WTI F71/F72): gallery from CCC1/Mechanical_Instrument.
 export const FCC_MECHANICAL_INSTRUMENT_GALLERY: InstrumentInfo = {
   title: 'Mechanical Temperature Indicator',
@@ -92,7 +98,7 @@ export const FCC_ELECTRONIC_INSTRUMENT_GALLERY: InstrumentInfo = {
 
 // RTCC panel's remote temperature indicators (RTI A1–A4 on both panels), in two tabs:
 // - Oil Immersed: the images in RemoteIndicator/Oil_Immersed.
-// - Dry Type: the images in RemoteIndicator/Dry_Type.
+// - Dry Type: the images in RemoteIndicator/Dry_Type, in the listed order.
 export const RTCC_REMOTE_INDICATOR_GALLERY: InstrumentInfo = {
   title: 'Digital Temperature Indicator',
   tabs: [
@@ -107,11 +113,14 @@ export const RTCC_REMOTE_INDICATOR_GALLERY: InstrumentInfo = {
     },
     {
       label: 'Dry Type',
-      gallery: toGallery(
-        import.meta.glob<string>('./assets/rtcc/RemoteIndicator/Dry_Type/*.webp', {
-          eager: true,
-          import: 'default',
-        }),
+      gallery: inOrder(
+        toGallery(
+          import.meta.glob<string>('./assets/rtcc/RemoteIndicator/Dry_Type/*.webp', {
+            eager: true,
+            import: 'default',
+          }),
+        ),
+        ['REMOTE INDICATOR 2244-T3', '2253 4 Channel', '2287 8 Channel'],
       ),
     },
   ],
@@ -125,11 +134,18 @@ export const RTCC_TAP_GALLERY: InstrumentInfo = {
   ),
 }
 
-// FCC panel cabinet itself (pointer on its lower front section): gallery from the CCC3 folder.
+// FCC panel cabinet itself (pointer on its lower front section): gallery from the CCC3 folder,
+// in the listed order, with two captions renamed.
 export const FCC_CCC3_GALLERY: InstrumentInfo = {
   title: 'FCC Marshalling Box',
-  gallery: toGallery(
-    import.meta.glob<string>('./assets/fcc/CCC3/*.webp', { eager: true, import: 'default' }),
+  gallery: renamed(
+    inOrder(
+      toGallery(
+        import.meta.glob<string>('./assets/fcc/CCC3/*.webp', { eager: true, import: 'default' }),
+      ),
+      ['TRANSFORMER-INTELLIGENCE KIOSK', 'MARSHALLING BOX 1', 'MARSHALLING BOX', 'FCC CCC'],
+    ),
+    { 'MARSHALLING BOX 1': 'MARSHALLING BOX', 'FCC CCC': 'FCC/CCC' },
   ),
 }
 
@@ -156,6 +172,27 @@ export const FCC_CCC2_GALLERY: InstrumentInfo = {
   title: 'Transmitter',
   gallery: toGallery(
     import.meta.glob<string>('./assets/fcc/CCC2/*.webp', { eager: true, import: 'default' }),
+  ),
+}
+
+// RTCC panel's black rotary selector switch (S70, one per panel): gallery from the
+// SELECTOR_SWITCH folder.
+export const RTCC_SELECTOR_SWITCH_GALLERY: InstrumentInfo = {
+  title: 'Selector Switch',
+  gallery: toGallery(
+    import.meta.glob<string>('./assets/rtcc/SELECTOR_SWITCH/*.webp', {
+      eager: true,
+      import: 'default',
+    }),
+  ),
+}
+
+// RTCC panel cabinet itself (pointer on the lower front, where the two panels meet): gallery from
+// the RTCC_PANEL folder.
+export const RTCC_PANEL_GALLERY: InstrumentInfo = {
+  title: 'RTCC Panel',
+  gallery: toGallery(
+    import.meta.glob<string>('./assets/rtcc/RTCC_PANEL/*.webp', { eager: true, import: 'default' }),
   ),
 }
 
@@ -197,7 +234,7 @@ export const MOG_GALLERY: InstrumentInfo = {
     ),
     [
       'MOG 3 OIL LEVEL INDICATOR',
-      'MOG 4 STD AIRCEL',
+      'MOG 4 STD',
       'MOG 6 STD',
       'MOG 6 SS',
       'MOG 6 HYBRID',
@@ -232,7 +269,7 @@ export const PT100_GALLERY: InstrumentInfo = {
             import: 'default',
           }),
         ),
-        ['1068', '1069 SS', '1071 SS', '1071', '1073', '1074', '1075', '1078', '1079', '1006 STEMTYPE'],
+        ['1068', '1069 SS', '1071', '1071 SS', '1073', '1074', '1075', '1078', '1079', '1006 STEMTYPE'],
       ),
     },
     {
@@ -293,4 +330,6 @@ export const GALLERIES: Record<string, InstrumentInfo> = {
   RTCC_REMOTE_INDICATOR: RTCC_REMOTE_INDICATOR_GALLERY,
   RTCC_TAP: RTCC_TAP_GALLERY,
   RTCC_TMS: RTCC_TMS_GALLERY,
+  RTCC_PANEL: RTCC_PANEL_GALLERY,
+  RTCC_SELECTOR_SWITCH: RTCC_SELECTOR_SWITCH_GALLERY,
 }

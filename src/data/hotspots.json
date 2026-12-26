@@ -148,7 +148,7 @@
       {
         "id": "hotOilBath",
         "tag": "Hot Oil Bath",
-        "anchor": [0.468, 0.2, 0.77],
+        "anchor": [1.915, 1.36, -0.02],
         "info": "FCC_HOT_OIL_BATH",
         "parts": "^HOB_",
         "focusDistance": 1.2
@@ -156,7 +156,7 @@
       {
         "id": "ctSource",
         "tag": "CT Source",
-        "anchor": [-0.53, 0.19, 0.69],
+        "anchor": [1.915, 0.7, -0.01],
         "info": "FCC_CT_SOURCE",
         "parts": "^CTS_",
         "focusDistance": 1.1
@@ -180,7 +180,18 @@
       { "id": "p1Tpi", "tag": "TPI", "anchor": [-0.3, 1.718, 0.02], "info": "RTCC_TAP", "parts": "^P1_TPI_", "occluders": ["cabinet"] },
       { "id": "p2Tpi", "tag": "TPI", "anchor": [0.42, 1.718, 0.02], "info": "RTCC_TAP", "parts": "^P2_TPI_", "occluders": ["cabinet"] },
       { "id": "p1Dtcc", "tag": "Smart System", "anchor": [-0.351, 1.222, 0.02], "info": "RTCC_TMS", "parts": "^P1_DTCC_", "occluders": ["cabinet"], "focusDistance": 1.1 },
-      { "id": "p2Dtcc", "tag": "Smart System", "anchor": [0.365, 1.222, 0.02], "info": "RTCC_TMS", "parts": "^P2_DTCC_", "occluders": ["cabinet"], "focusDistance": 1.1 }
+      { "id": "p2Dtcc", "tag": "Smart System", "anchor": [0.365, 1.222, 0.02], "info": "RTCC_TMS", "parts": "^P2_DTCC_", "occluders": ["cabinet"], "focusDistance": 1.1 },
+      { "id": "p1Selector", "tag": "Selector Switch", "anchor": [-0.428, 1.48, 0.02], "info": "RTCC_SELECTOR_SWITCH", "parts": "^P1_(Selector_Switches|S70_)", "occluders": ["cabinet"] },
+      { "id": "p2Selector", "tag": "Selector Switch", "anchor": [0.292, 1.48, 0.02], "info": "RTCC_SELECTOR_SWITCH", "parts": "^P2_(Selector_Switches|S70_)", "occluders": ["cabinet"] },
+      {
+        "id": "rtccCabinet",
+        "tag": "RTCC Panel",
+        "anchor": [0, 0.22, 0.02],
+        "info": "RTCC_PANEL",
+        "parts": "^Cabinet_",
+        "occluders": ["cabinet"],
+        "focusDistance": 3
+      }
     ]
   }
 }
