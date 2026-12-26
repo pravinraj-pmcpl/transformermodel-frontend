@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { LoopRepeat, PCFShadowMap, type Object3D, type Vector3 } from 'three'
+import { LoopRepeat, Object3D, PCFShadowMap, type Vector3 } from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, useAnimations, useGLTF } from '@react-three/drei'
 import modelUrl from './assets/transformer/3D/transformer.glb'
@@ -33,8 +33,8 @@ const MODELS: Record<View, ModelConfig> = {
   // The GLB's only clip spins all 12 cooler fan blade sets.
   transformer: { url: modelUrl, clip: 'Cooler_Fans_Spin', fitMargin: 0.75, minDistance: 1 },
   // Its only clip moves the dial pointers of the temperature indicators. The panel can be
-  // zoomed right up to its instruments.
-  fcc: { url: fccPanelUrl, clip: 'Instrument_Pointers', fitMargin: 0.9, minDistance: 0.05 },
+  // zoomed right up to its instruments. A tighter fit than RTCC so it opens closer.
+  fcc: { url: fccPanelUrl, clip: 'Instrument_Pointers', fitMargin: 0.7, minDistance: 0.05 },
   rtcc: { url: rtccPanelUrl, fitMargin: 0.9, minDistance: 0.2 },
 }
 
@@ -71,7 +71,8 @@ function ModelView({
   useLayoutEffect(() => {
     scene.getObjectByName('Studio_Floor_Studio_Floor')?.removeFromParent()
     prepareModel(scene)
-  }, [scene])
+    if (view === 'fcc') unshadeStand(scene)
+  }, [scene, view])
 
   useEffect(() => {
     if (clip) actions[clip]?.reset().setLoop(LoopRepeat, Infinity).play()
@@ -80,6 +81,7 @@ function ModelView({
   return (
     <group>
       <primitive object={scene} />
+      {view === 'fcc' && <StandLight />}
       <HotspotLayer
         view={view}
         onActivate={(hotspot, anchor) =>
@@ -87,6 +89,42 @@ function ModelView({
         }
       />
     </group>
+  )
+}
+
+// The FCC model's equipment stand (Hot Oil Bath on top, CT Source below) sits to the right of
+// the cabinet, wholly inside the cabinet's shadow from the low sun. No fill light can lift that
+// without washing out the rest of the scene, so the stand and its equipment don't receive
+// shadows at all. They still cast their own shadow onto the ground.
+const STAND_PARTS = /^(EQS_|HOB_|CTS_)/
+
+function unshadeStand(scene: Object3D) {
+  scene.traverse((object) => {
+    if (STAND_PARTS.test(object.name)) object.traverse((child) => (child.receiveShadow = false))
+  })
+}
+
+// A soft spotlight from the front adds fill on top of the sun. It casts no shadow and is aimed
+// only at the stand. Coordinates are the GLB's (this renders inside the stage's <Center>, like
+// the hotspot anchors).
+const STAND_TARGET: [number, number, number] = [1.915, 0.8, -0.19]
+const STAND_LIGHT_POSITION: [number, number, number] = [1.4, 2.4, 1.6]
+
+function StandLight() {
+  const [target] = useState(() => new Object3D())
+  return (
+    <>
+      <primitive object={target} position={STAND_TARGET} />
+      <spotLight
+        position={STAND_LIGHT_POSITION}
+        target={target}
+        color="#fff1e0"
+        intensity={5}
+        angle={0.42}
+        penumbra={0.7}
+        decay={2}
+      />
+    </>
   )
 }
 
