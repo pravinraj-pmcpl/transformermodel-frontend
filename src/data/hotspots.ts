@@ -11,6 +11,11 @@ export interface HotspotData {
   tag: string
   // Where the marker sits, in the model's own coordinates (as exported from Blender).
   anchor: Vec3
+  // "above": the marker floats a fixed number of pixels above the anchor (put the anchor on the
+  // instrument's top centre), so it never covers the instrument at any zoom. Default: centred on it.
+  placement?: 'above'
+  // What the close-up centres on, in the same coordinates; defaults to the anchor.
+  focus?: Vec3
   // Key into GALLERIES (src/instruments.ts): what the details card shows.
   info?: string
   // Regular expression on GLB node names: every matching node (and its children) is outlined
@@ -29,6 +34,8 @@ export interface HotspotData {
 export interface Occluder {
   position: Vec3
   size: Vec3
+  // Turn around the vertical axis, in degrees (e.g. an open door).
+  rotationY?: number
 }
 
 export interface ViewData {

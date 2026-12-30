@@ -1,9 +1,13 @@
 import { createRef, useContext, useMemo, useRef, useState, type RefObject } from 'react'
-import { Vector3, type Group, type Mesh, type Object3D } from 'three'
+import { MathUtils, Vector3, type Group, type Mesh, type Object3D } from 'three'
 import { Html } from '@react-three/drei'
 import { VIEWS, type HotspotData, type View } from '../data/hotspots'
 import { HotspotMarker } from './HotspotMarker'
 import { ActiveHotspotContext, MarkersLockedContext } from './state'
+
+// How far a "placement": "above" marker's centre sits above its anchor on screen: half the marker
+// plus a small gap. In pixels because markers keep their screen size while the model zooms.
+const ABOVE_OFFSET_PX = 16
 
 function Hotspot({
   hotspot,
@@ -12,7 +16,7 @@ function Hotspot({
 }: {
   hotspot: HotspotData
   occluders: RefObject<Mesh | null>[]
-  onActivate: (hotspot: HotspotData, worldAnchor: Vector3) => void
+  onActivate: (hotspot: HotspotData, worldFocus: Vector3) => void
 }) {
   const locked = useContext(MarkersLockedContext)
   const activeId = useContext(ActiveHotspotContext)
@@ -20,8 +24,9 @@ function Hotspot({
   const [occluded, setOccluded] = useState(false)
 
   const activate = () => {
-    if (locked || !anchorRef.current) return
-    onActivate(hotspot, anchorRef.current.getWorldPosition(new Vector3()))
+    const parent = anchorRef.current?.parent
+    if (locked || !parent) return
+    onActivate(hotspot, parent.localToWorld(new Vector3(...(hotspot.focus ?? hotspot.anchor))))
   }
 
   return (
@@ -33,14 +38,16 @@ function Hotspot({
         // via visibility, so its hover state and name tag survive the round trip).
         onOcclude={setOccluded}
       >
-        <HotspotMarker
-          label={hotspot.label ?? hotspot.tag}
-          active={activeId === hotspot.id}
-          occluded={occluded}
-          // Instruments open on hover; view-switch hotspots only on click.
-          onHover={hotspot.opensView ? undefined : activate}
-          onPress={activate}
-        />
+        <div style={hotspot.placement === 'above' ? { transform: `translateY(-${ABOVE_OFFSET_PX}px)` } : undefined}>
+          <HotspotMarker
+            label={hotspot.label ?? hotspot.tag}
+            active={activeId === hotspot.id}
+            occluded={occluded}
+            // Instruments open on hover; view-switch hotspots only on click.
+            onHover={hotspot.opensView ? undefined : activate}
+            onPress={activate}
+          />
+        </div>
       </Html>
     </group>
   )
@@ -53,7 +60,7 @@ export function HotspotLayer({
   onActivate,
 }: {
   view: View
-  onActivate: (hotspot: HotspotData, worldAnchor: Vector3) => void
+  onActivate: (hotspot: HotspotData, worldFocus: Vector3) => void
 }) {
   const data = VIEWS[view]
   const occluderRefs = useMemo(
@@ -63,8 +70,14 @@ export function HotspotLayer({
 
   return (
     <>
-      {Object.entries(data.occluders).map(([id, { position, size }]) => (
-        <mesh key={id} ref={occluderRefs[id]} position={position} visible={false}>
+      {Object.entries(data.occluders).map(([id, { position, size, rotationY = 0 }]) => (
+        <mesh
+          key={id}
+          ref={occluderRefs[id]}
+          position={position}
+          rotation-y={MathUtils.degToRad(rotationY)}
+          visible={false}
+        >
           <boxGeometry args={size} />
         </mesh>
       ))}

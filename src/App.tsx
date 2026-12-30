@@ -33,8 +33,8 @@ const MODELS: Record<View, ModelConfig> = {
   // The GLB's only clip spins all 12 cooler fan blade sets.
   transformer: { url: modelUrl, clip: 'Cooler_Fans_Spin', fitMargin: 0.75, minDistance: 1 },
   // Its only clip moves the dial pointers of the temperature indicators. The panel can be
-  // zoomed right up to its instruments. A tighter fit than RTCC so it opens closer.
-  fcc: { url: fccPanelUrl, clip: 'Instrument_Pointers', fitMargin: 0.7, minDistance: 0.05 },
+  // zoomed right up to its instruments. The margin opens it with the whole cabinet in view.
+  fcc: { url: fccPanelUrl, clip: 'Instrument_Pointers', fitMargin: 0.95, minDistance: 0.05 },
   rtcc: { url: rtccPanelUrl, fitMargin: 0.9, minDistance: 0.2 },
 }
 
@@ -44,7 +44,7 @@ interface Card {
   hotspot: HotspotData
   info: InstrumentInfo
   number?: number
-  // The marker's position in world space: the camera flies to a close-up of it.
+  // What the camera flies to a close-up of, in world space: the hotspot's focus point.
   anchor: Vector3
   // The instrument's meshes, outlined while the card is open.
   parts: Object3D[]
