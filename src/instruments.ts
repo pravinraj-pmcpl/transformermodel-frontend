@@ -167,6 +167,16 @@ export const FCC_CT_SOURCE_GALLERY: InstrumentInfo = {
   ),
 }
 
+// FCC panel's test equipment (pointer at the bottom of the cabinet front), in two tabs: the CT
+// source and hot oil bath galleries above.
+export const FCC_TEST_EQUIPMENT_GALLERY: InstrumentInfo = {
+  title: 'CT Source & Hot Oil Bath',
+  tabs: [
+    { label: 'CT Source', gallery: FCC_CT_SOURCE_GALLERY.gallery ?? [] },
+    { label: 'Hot Oil Bath', gallery: FCC_HOT_OIL_BATH_GALLERY.gallery ?? [] },
+  ],
+}
+
 // FCC panel's DIN-rail transmitters (U1–U6): product gallery from the CCC2 folder.
 export const FCC_CCC2_GALLERY: InstrumentInfo = {
   title: 'Transmitter',
@@ -325,8 +335,7 @@ export const GALLERIES: Record<string, InstrumentInfo> = {
   FCC_ELECTRONIC: FCC_ELECTRONIC_INSTRUMENT_GALLERY,
   FCC_CCC2: FCC_CCC2_GALLERY,
   FCC_CCC3: FCC_CCC3_GALLERY,
-  FCC_HOT_OIL_BATH: FCC_HOT_OIL_BATH_GALLERY,
-  FCC_CT_SOURCE: FCC_CT_SOURCE_GALLERY,
+  FCC_TEST_EQUIPMENT: FCC_TEST_EQUIPMENT_GALLERY,
   RTCC_REMOTE_INDICATOR: RTCC_REMOTE_INDICATOR_GALLERY,
   RTCC_TAP: RTCC_TAP_GALLERY,
   RTCC_TMS: RTCC_TMS_GALLERY,

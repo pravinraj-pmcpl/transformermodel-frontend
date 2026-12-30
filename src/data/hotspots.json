@@ -95,71 +95,77 @@
   "fcc": {
     "focusDistance": 0.7,
     "occluders": {
-      "backWall": { "position": [0.01, 1.13, -0.51], "size": [2.0, 2.18, 0.18] }
+      "backWall": { "position": [0.01, 1.13, -0.123], "size": [2.0, 2.18, 0.18] },
+      "leftWall": { "position": [-0.947, 1.13, 0.107], "size": [0.092, 2.18, 0.64] },
+      "rightWall": { "position": [0.998, 1.13, 0.107], "size": [0.036, 2.18, 0.64] },
+      "leftDoor": { "position": [-1.022, 1.367, 0.851], "size": [0.134, 1.615, 0.952], "rotationY": -10 },
+      "rightDoor": { "position": [1.076, 1.367, 0.846], "size": [0.095, 1.615, 0.952], "rotationY": 8 }
     },
     "hotspots": [
       {
         "id": "wtiF71",
         "tag": "WTI F71",
-        "anchor": [-0.521, 1.995, -0.22],
+        "anchor": [-0.521, 1.987, 0.072],
+        "placement": "above",
+        "focus": [-0.521, 1.811, 0.16],
+        "focusDistance": 1,
         "info": "FCC_MECHANICAL",
         "parts": "^WTI_F71_",
-        "occluders": ["backWall"]
+        "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"]
       },
       {
         "id": "wtiF72",
         "tag": "WTI F72",
-        "anchor": [-0.219, 1.995, -0.22],
+        "anchor": [-0.219, 1.987, 0.072],
+        "placement": "above",
+        "focus": [-0.219, 1.811, 0.16],
+        "focusDistance": 1,
         "info": "FCC_MECHANICAL",
         "parts": "^WTI_F72_",
-        "occluders": ["backWall"]
+        "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"]
       },
       {
         "id": "wtiF73",
         "tag": "WTI F73",
-        "anchor": [0.316, 1.917, -0.35],
+        "anchor": [0.316, 1.907, -0.004],
+        "placement": "above",
+        "focus": [0.316, 1.792, 0.043],
         "info": "FCC_ELECTRONIC",
         "parts": "^(ETC_2243A_F73_|WTI_F73_)",
-        "occluders": ["backWall"]
+        "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"]
       },
       {
         "id": "otiF74",
         "tag": "OTI F74",
-        "anchor": [0.601, 1.912, -0.378],
+        "anchor": [0.602, 1.907, -0.004],
+        "placement": "above",
+        "focus": [0.602, 1.792, 0.043],
         "info": "FCC_ELECTRONIC",
         "parts": "^(ETC_2243A_F74_|OTI_F74_)",
-        "occluders": ["backWall"]
+        "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"]
       },
-      { "id": "u1", "tag": "U1 – Winding Temp Transmitter", "anchor": [0.143, 1.488, -0.37], "info": "FCC_CCC2", "parts": "^U1_", "occluders": ["backWall"] },
-      { "id": "u2", "tag": "U2 – Winding Temp Transmitter", "anchor": [0.257, 1.488, -0.37], "info": "FCC_CCC2", "parts": "^U2_", "occluders": ["backWall"] },
-      { "id": "u3", "tag": "U3 – Winding Temp Transmitter", "anchor": [0.371, 1.488, -0.37], "info": "FCC_CCC2", "parts": "^U3_", "occluders": ["backWall"] },
-      { "id": "u4", "tag": "U4 – Oil Temp Transmitter", "anchor": [0.485, 1.488, -0.37], "info": "FCC_CCC2", "parts": "^U4_", "occluders": ["backWall"] },
-      { "id": "u5", "tag": "U5 – Tap Position Transmitter", "anchor": [0.599, 1.488, -0.37], "info": "FCC_CCC2", "parts": "^U5_", "occluders": ["backWall"] },
-      { "id": "u6", "tag": "U6 – Current Converter Unit", "anchor": [0.713, 1.488, -0.37], "info": "FCC_CCC2", "parts": "^U6_", "occluders": ["backWall"] },
+      { "id": "u1", "tag": "U1 – Winding Temp Transmitter", "anchor": [0.143, 1.472, -0.015], "placement": "above", "focus": [0.143, 1.43, 0.008], "info": "FCC_CCC2", "parts": "^U1_", "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"] },
+      { "id": "u2", "tag": "U2 – Winding Temp Transmitter", "anchor": [0.257, 1.472, -0.015], "placement": "above", "focus": [0.257, 1.43, 0.008], "info": "FCC_CCC2", "parts": "^U2_", "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"] },
+      { "id": "u3", "tag": "U3 – Winding Temp Transmitter", "anchor": [0.371, 1.472, -0.015], "placement": "above", "focus": [0.371, 1.43, 0.008], "info": "FCC_CCC2", "parts": "^U3_", "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"] },
+      { "id": "u4", "tag": "U4 – Oil Temp Transmitter", "anchor": [0.485, 1.472, -0.015], "placement": "above", "focus": [0.485, 1.43, 0.008], "info": "FCC_CCC2", "parts": "^U4_", "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"] },
+      { "id": "u5", "tag": "U5 – Tap Position Transmitter", "anchor": [0.599, 1.472, -0.015], "placement": "above", "focus": [0.599, 1.43, 0.008], "info": "FCC_CCC2", "parts": "^U5_", "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"] },
+      { "id": "u6", "tag": "U6 – Current Converter Unit", "anchor": [0.713, 1.472, -0.015], "placement": "above", "focus": [0.713, 1.43, 0.008], "info": "FCC_CCC2", "parts": "^U6_", "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"] },
       {
         "id": "fccCabinet",
         "tag": "FCC Panel",
-        "anchor": [0.04, 0.34, 0.03],
+        "anchor": [0.036, 0.416, 0.417],
         "info": "FCC_CCC3",
         "parts": "^Cabinet_",
-        "occluders": ["backWall"],
+        "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"],
         "focusDistance": 3
       },
       {
-        "id": "hotOilBath",
-        "tag": "Hot Oil Bath",
-        "anchor": [1.915, 1.36, -0.02],
-        "info": "FCC_HOT_OIL_BATH",
-        "parts": "^HOB_",
-        "focusDistance": 1.2
-      },
-      {
-        "id": "ctSource",
-        "tag": "CT Source",
-        "anchor": [1.915, 0.7, -0.01],
-        "info": "FCC_CT_SOURCE",
-        "parts": "^CTS_",
-        "focusDistance": 1.1
+        "id": "testEquipment",
+        "tag": "CT Source & Hot Oil Bath",
+        "anchor": [0.036, 0.186, 0.417],
+        "info": "FCC_TEST_EQUIPMENT",
+        "occluders": ["backWall", "leftWall", "rightWall", "leftDoor", "rightDoor"],
+        "focusDistance": 3
       }
     ]
   },
